@@ -52,6 +52,16 @@ make install
 No root access is used. The binary is installed at
 `~/.local/bin/native-autoclicker`.
 
+## NixOS
+
+The repo has a flake, so you don't need a compiler installed globally:
+
+```sh
+nix develop -c make install   # build in a dev shell, install to ~/.local/bin
+nix build                     # or build the package into ./result
+nix run . -- toggle           # or run it straight from the flake
+```
+
 ## Hyprland global hotkey
 
 This machine uses Hyprland's Lua configuration format. Add this to
